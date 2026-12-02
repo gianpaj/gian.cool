@@ -44,8 +44,6 @@
       font-size: 52px;
     }
     #sh-hook { top: 210px; font-size: 150px; line-height: 1.02; }
-    #sh-1980 { top: 180px; font-size: 300px; }
-    #sh-g3 { top: 500px; font-size: 96px; }
     #sh-1728 { top: 200px; font-size: 260px; }
     #sh-dpl { top: 480px; }
     #sh-runs-h { top: 230px; font-size: 140px; line-height: 1.02; }
@@ -55,6 +53,8 @@
     #sh-29 { top: 350px; font-size: 210px; }
     #sh-final { top: 330px; font-size: 150px; line-height: 1.04; }
     #sh-final .sh-l1 { font-size: 118px; }
+    #sh-next-q { top: 230px; }
+    #sh-next { top: 320px; font-size: 130px; line-height: 1.04; }
 
     /* The page, with the scan line resting on one row. */
     #sh-pagebox {
@@ -204,20 +204,14 @@
   <div id="root" data-composition-id="short" data-width="1080" data-height="1920">
     <div id="sh-tex" data-layout-ignore><img id="sh-tex-img" src="assets/img/page-texture.png" alt="" /></div>
 
-    <!-- 0-1.4: hook, already on screen at frame 0 -->
-    <h1 id="sh-hook" class="sh-head clip" data-start="0" data-duration="1.3" data-beat="hook"><span id="sh-hook-in">How fax<br />got fast</span></h1>
+    <!-- 0-5.3: the payoff, on screen at frame 0 over the fax scream -->
+    <h1 id="sh-hook" class="sh-head clip" data-start="0" data-duration="5.3" data-beat="hook"><span id="sh-hook-in">67 dots<br /><span class="sh-acc">→ 33 bits</span></span></h1>
     <div id="sh-pagebox" class="clip" data-start="0" data-duration="6.25">
       <div id="sh-pagezoom">
         <img src="assets/img/page-bit.png" alt="" />
         <div id="sh-pscan"></div>
       </div>
     </div>
-
-    <!-- 1.4-6.35: 1980, Group 3 -->
-    <h1 id="sh-1980" class="sh-head clip" data-start="1.25" data-duration="4.05">
-      <span class="sh-ch">1</span><span class="sh-ch">9</span><span class="sh-ch">8</span><span class="sh-ch">0</span>
-    </h1>
-    <h1 id="sh-g3" class="sh-head sh-acc clip" data-start="4.3" data-duration="1.0"><span id="sh-g3-in">Group 3</span></h1>
 
     <!-- 6.4-12.4: 1,728 dots in every line -->
     <h1 id="sh-1728" class="sh-head clip" data-start="5.3" data-duration="5.25" data-beat="dots"><span id="sh-1728-n">0</span></h1>
@@ -243,13 +237,18 @@
     <div id="sh-blab2" class="sh-blab clip" data-start="21.85" data-duration="1.55"><span id="sh-blab2-in">end of line</span></div>
 
     <!-- 29-35: the claim -->
-    <h1 id="sh-final" class="sh-head clip" data-start="23.4" data-duration="5.1" data-beat="claim" data-hold>
+    <h1 id="sh-final" class="sh-head clip" data-start="23.4" data-duration="4.6" data-beat="claim">
       <span class="sh-l1 sh-acc" id="sh-f1">Compression</span><br /><span id="sh-f2">made fax</span><br /><span id="sh-f3">fast.</span>
     </h1>
 
+    <!-- 28-30.5: point to the full film -->
+    <p id="sh-next-q" class="sh-quiet clip" data-start="28.0" data-duration="2.5"><span id="sh-next-q-in">Full story ↓</span></p>
+    <h1 id="sh-next" class="sh-head clip" data-start="28.0" data-duration="2.5" data-beat="next" data-hold>
+      <span id="sh-n1">The first fax</span><br /><span id="sh-n2">was </span><span id="sh-n3" class="sh-acc">digital</span>
+    </h1>
+
     <!-- Captions -->
-    <p id="sh-c01" class="sh-cap clip" data-start="1.3" data-duration="3.0">In 1980, the world agreed on one standard:</p>
-    <p id="sh-c02" class="sh-cap clip" data-start="4.3" data-duration="1.2">Group 3.</p>
+    <p id="sh-c01" class="sh-cap clip" data-start="1.4" data-duration="4.1">That scream is a fax machine saying hello.</p>
     <p id="sh-c03" class="sh-cap clip" data-start="5.55" data-duration="4.9">The scanner slices each line into 1,728 dots.</p>
     <p id="sh-c04" class="sh-cap clip" data-start="10.85" data-duration="2.9">Instead of every dot, it sends the length of each run,</p>
     <p id="sh-c06" class="sh-cap clip" data-start="13.8" data-duration="2.5">with short codes for common runs.</p>
@@ -264,15 +263,11 @@
       const tl = gsap.timeline({ paused: true });
 
       // Bottom texture drifts slowly under the app UI.
-      tl.fromTo("#sh-tex-img", { x: 0 }, { x: -460, duration: 28.5, ease: "none" }, 0);
+      tl.fromTo("#sh-tex-img", { x: 0 }, { x: -490, duration: 30.5, ease: "none" }, 0);
 
-      // 0-6.0: the scan line settles onto one row of the page.
+      // 0-5.3: the scan line settles onto one row of the page under the payoff.
       tl.fromTo("#sh-pscan", { y: 40 }, { y: 225, duration: 3.3, ease: "power2.inOut" }, 1.3);
-      tl.to("#sh-hook-in", { opacity: 0, filter: "blur(6px)", duration: 0.15, ease: "power3.in" }, 1.13);
-
-      // 1980: per letter, then Group 3 blurs in.
-      tl.fromTo("#sh-1980 .sh-ch", { opacity: 0.3, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.1, ease: "power2.out" }, 1.3);
-      tl.fromTo("#sh-g3-in", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 4.35);
+      tl.to("#sh-hook-in", { opacity: 0, filter: "blur(6px)", duration: 0.15, ease: "power3.in" }, 5.1);
 
       // 6.4-7.4: push into that row until it becomes the strip.
       tl.fromTo("#sh-pagezoom", { scale: 1, transformOrigin: "440px 227px" }, { scale: 6, transformOrigin: "440px 227px", duration: 0.8, ease: "power3.in" }, 5.3);
@@ -377,6 +372,11 @@
       tl.fromTo("#sh-f1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 23.45);
       tl.fromTo("#sh-f2", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 26.2);
       tl.fromTo("#sh-f3", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 26.6);
+      tl.to("#sh-final", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 27.8);
+
+      // 28-30.5: the full film's title lands, then holds.
+      tl.fromTo("#sh-next-q-in", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, 28.05);
+      tl.fromTo(["#sh-n1", "#sh-n2", "#sh-n3"], { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, stagger: 0.25, ease: "power4.out" }, 28.15);
 
       // Captions: a quick fade in; each clip ends where the next begins.
       document.querySelectorAll(".sh-cap").forEach((c) => {

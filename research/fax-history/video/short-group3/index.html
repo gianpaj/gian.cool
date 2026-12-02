@@ -36,11 +36,16 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="28.5" data-width="1080" data-height="1920">
-      <div id="short" data-composition-id="short" data-composition-src="compositions/short.html" data-start="0" data-duration="28.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.5" data-width="1080" data-height="1920">
+      <div id="short" data-composition-id="short" data-composition-src="compositions/short.html" data-start="0" data-duration="30.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
 
-      <!-- Narration lines v14-v17 from the film (Gemini gemini-3.8-flash-tts, voice Charon), taken from the single-request narration. -->
-      <audio id="vo-v14" class="clip" src="assets/voice/v14.wav" data-start="1.0" data-duration="4.2" data-volume="1" data-track-index="7"></audio>
+      <!-- The answering fax's scream opens the Short, ducks under the first line, and returns under the end card. -->
+      <audio id="snd-hook-scream" class="clip" src="assets/audio/fax-answering-tones.ogg" data-start="0" data-duration="1.5" data-volume="0.8" data-fade-out="0.1" data-track-index="5"></audio>
+      <audio id="snd-hook-scream-under" class="clip" src="assets/audio/fax-answering-tones.ogg" data-start="1.5" data-media-start="1.5" data-duration="3.7" data-volume="0.2" data-fade-out="0.4" data-track-index="5"></audio>
+      <audio id="snd-end-tone" class="clip" src="assets/audio/fax-answering-tones.ogg" data-start="28.0" data-duration="2.5" data-volume="0.35" data-fade-out="0.4" data-track-index="5"></audio>
+
+      <!-- Narration lines v01 and v15-v17 from the film (Gemini gemini-3.8-flash-tts, voice Charon), taken from the single-request narration. -->
+      <audio id="vo-v01" class="clip" src="assets/voice/v01.wav" data-start="1.4" data-duration="3.33" data-volume="1" data-track-index="7"></audio>
       <audio id="vo-v15" class="clip" src="assets/voice/v15.wav" data-start="5.3" data-duration="5.13" data-volume="1" data-track-index="8"></audio>
       <audio id="vo-v16" class="clip" src="assets/voice/v16.wav" data-start="10.6" data-duration="8.63" data-volume="1" data-track-index="7"></audio>
       <audio id="vo-v17" class="clip" src="assets/voice/v17.wav" data-start="20.3" data-duration="7.0" data-volume="1" data-track-index="8"></audio>
